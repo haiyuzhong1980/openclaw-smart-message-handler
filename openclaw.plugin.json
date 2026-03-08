@@ -1,0 +1,57 @@
+{
+  "id": "smart-message-handler",
+  "name": "Smart Message Handler",
+  "version": "1.0.0",
+  "description": "Intelligent message batching with dynamic debounce and semantic merging",
+  "author": "henry",
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "enabled": {
+        "type": "boolean",
+        "default": true,
+        "description": "Enable smart message handling"
+      },
+      "incompleteSignals": {
+        "type": "array",
+        "items": { "type": "string" },
+        "default": ["...", "，", ",", "、", "待续", "continue"],
+        "description": "Signals that indicate incomplete input"
+      },
+      "completeSignals": {
+        "type": "array",
+        "items": { "type": "string" },
+        "default": ["。", "？", "?", "！", "!", " done", " 完了", " 就这些"],
+        "description": "Signals that indicate complete input"
+      },
+      "baseDebounceMultiplier": {
+        "type": "number",
+        "default": 1.5,
+        "description": "Multiplier for debounce when input appears incomplete"
+      },
+      "maxDebounceMultiplier": {
+        "type": "number",
+        "default": 3,
+        "description": "Maximum debounce multiplier"
+      },
+      "minMessageLength": {
+        "type": "number",
+        "default": 3,
+        "description": "Minimum message length to consider for completion check"
+      },
+      "debug": {
+        "type": "boolean",
+        "default": false,
+        "description": "Enable debug logging"
+      }
+    }
+  },
+  "uiHints": {
+    "enabled": { "label": "Enable Plugin", "default": true },
+    "incompleteSignals": { "label": "Incomplete Signals", "placeholder": "..., ，, ," },
+    "completeSignals": { "label": "Complete Signals", "placeholder": "。, ?, !" },
+    "baseDebounceMultiplier": { "label": "Debounce Multiplier", "placeholder": "1.5" },
+    "debug": { "label": "Debug Mode" }
+  }
+}
